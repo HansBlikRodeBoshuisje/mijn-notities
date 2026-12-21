@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#183c3c">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>Mijn Notities</title>
+  <script defer src="./store.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <section id="list-view" aria-label="Mijn notities">
+      <header class="main-header">
+        <div class="brand">
+          <img src="./icons/icon-192.png" width="48" height="48" alt="">
+          <div><h1>Mijn Notities</h1><p class="privacy"><span class="dot" aria-hidden="true"></span> Alleen op dit toestel</p></div>
+        </div>
+        <button id="install" class="secondary small" hidden>Installeren</button>
+      </header>
+      <div class="search-wrap">
+        <label for="search" class="sr-only">Zoek in notities</label>
+        <span class="search-icon" aria-hidden="true"></span>
+        <input id="search" type="search" placeholder="Zoek een notitie…" autocomplete="off">
+      </div>
+      <div class="list-heading"><h2>Notities</h2><span id="count" aria-live="polite"></span></div>
+      <p id="storage-error" class="error" role="alert" hidden></p>
+      <div id="notes" class="notes"></div>
+      <div id="empty" class="empty" hidden>
+        <div class="empty-icon" aria-hidden="true">✎</div>
+        <h2 id="empty-title">Nog geen notities</h2>
+        <p id="empty-text">Maak een notitie voor iets dat je niet wilt vergeten.</p>
+      </div>
+      <footer class="footer"><span>Versie 1.0.0</span><span id="offline-state" role="status">Offline voorbereiden…</span></footer>
+      <div class="action-bar"><button id="new-note" class="primary new-note"><span class="plus" aria-hidden="true">+</span> Nieuwe notitie</button></div>
+    </section>
+    <section id="editor-view" aria-label="Notitie bewerken" hidden>
+      <header class="editor-header">
+        <button id="back" class="back-button"><span aria-hidden="true">‹</span> Notities</button>
+        <div class="editor-actions">
+          <button id="pin" class="secondary small" aria-pressed="false">Vastzetten</button>
+          <button id="delete" class="danger small">Verwijderen</button>
+        </div>
+      </header>
+      <div class="editor-content">
+        <div class="note-meta">
+          <span id="editor-date"></span>
+          <span id="save-state" role="status">Lokaal opgeslagen</span>
+        </div>
+        <label for="note-text" class="sr-only">Tekst van notitie</label>
+        <textarea id="note-text" placeholder="Schrijf je kattebelletje…" autocomplete="off" autocapitalize="sentences" spellcheck="false" maxlength="50000"></textarea>
+        <p class="editor-hint">Wijzigingen worden automatisch lokaal opgeslagen.</p>
+      </div>
+    </section>
+    <div id="toast" class="toast" role="status" hidden><span id="toast-text"></span><button id="undo" class="toast-button" hidden>Ongedaan maken</button></div>
+    <dialog id="delete-dialog">
+      <h2>Notitie verwijderen?</h2>
+      <p>Deze notitie verdwijnt uit je overzicht.</p>
+      <div class="dialog-actions"><button id="cancel-delete" class="secondary">Annuleren</button><button id="confirm-delete" class="danger filled">Verwijderen</button></div>
+    </dialog>
+  </main>
+</body>
+</html>
